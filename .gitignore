@@ -1,0 +1,29 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+
+# Build outputs
+Debug/
+Release/
+x64/
+x86/
+build/
+out/
+*.obj
+*.exe
+*.pdb
+*.ilk
+
+# Game Boy ROMs and saves
+*.gb
+*.gbc
+*.gba
+*.sav
+*.state
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
