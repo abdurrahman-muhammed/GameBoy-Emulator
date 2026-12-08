@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include "Bus.h"
 
 enum class Flag : uint8_t
 {
@@ -32,87 +33,29 @@ class CPU
 {
 public:
 
-	uint16_t getAF() const
-	{
-		return ((m_registers.B << 8) | m_registers.C);
-	}
+	CPU(Bus& bus);
 
-	void setAF(uint16_t value)
-	{
-		m_registers.A = static_cast<uint8_t>(value >> 8);
-		m_registers.F = static_cast<uint8_t>(value & 0xF0);
-	}
+	uint16_t getAF() const;
+	void setAF(uint16_t value);
 
-	uint16_t getBC() const
-	{
-		return ((m_registers.B << 8) | m_registers.C);
-	}
+	uint16_t getBC() const;
+	void setBC(uint16_t value);
 
-	void setBC(uint16_t value)
-	{
-		m_registers.B = static_cast<uint8_t>(value >> 8);
-		m_registers.C = static_cast<uint8_t>(value);
-	}
+	uint16_t getDE() const;
+	void setDE(uint16_t value);
 
-	uint16_t getDE() const
-	{
-		return ((m_registers.D << 8) | m_registers.E);
-	}
+	uint16_t getHL() const;
+	void setHL(uint16_t value);
 
-	void setDE(uint16_t value)
-	{
-		m_registers.D = static_cast<uint8_t>(value >> 8);
-		m_registers.E = static_cast<uint8_t>(value);
-	}
-
-	uint16_t getHL() const
-	{
-		return ((m_registers.H << 8) | m_registers.L);
-	}
-
-	void setHL(uint16_t value)
-	{
-		m_registers.H = static_cast<uint8_t>(value >> 8);
-		m_registers.L = static_cast<uint8_t>(value);
-	}
-
-	bool getZeroFlag() const
-	{
-		if (m_registers.F & 0x80)
-		{
-			return true;
-		}
-
-		return false;
-	}
-
-	void setZeroFlag()
-	{
-		m_registers.F |= 0x80;
-	}
-
-	void clearZeroFlag()
-	{
-		m_registers.F &= ~0x80;
-	}
-
-	bool getFlag(Flag flag) const
-	{
-		return m_registers.F & static_cast<uint8_t>(flag) ? true : false;
-	}
-
-	void setFlag(Flag flag)
-	{
-
-	}
-
-	void clearFlag(Flag flag)
-	{
-
-	}
-
+	bool getFlag(Flag flag) const;
+	void setFlag(Flag flag);
+	void clearFlag(Flag flag);
 
 private:
+
+	uint8_t fetchByte();
+
 	Register m_registers;
+	Bus& m_bus;
 };
 
