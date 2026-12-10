@@ -51,9 +51,14 @@ public:
 	void setFlag(Flag flag);
 	void clearFlag(Flag flag);
 
+	void step();
+
 private:
 
 	uint8_t fetchByte();
+
+	void increment(uint8_t& reg);
+	void add(uint8_t value);
 
 	Register m_registers;
 	Bus& m_bus;
